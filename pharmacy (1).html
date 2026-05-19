@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MediCare Plus — Online Pharmacy</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal: #0d9488;
+    --teal-dark: #0f766e;
+    --teal-light: #ccfbf1;
+    --teal-mid: #5eead4;
+    --navy: #0f172a;
+    --slate: #334155;
+    --muted: #64748b;
+    --bg: #f8fafc;
+    --white: #ffffff;
+    --accent: #f97316;
+    --accent-light: #fff7ed;
+    --red: #ef4444;
+    --border: #e2e8f0;
+    --card-shadow: 0 4px 24px rgba(13,148,136,0.08);
+    --radius: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--navy);
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: auto;
+    padding: 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: 68px;
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .logo-icon {
+    width: 40px; height: 40px;
+    background: linear-gradient(135deg, var(--teal), #0369a1);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+  }
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .logo-text span { color: var(--teal); }
+
+  .nav-links {
+    display: flex;
+    gap: 4px;
+    margin-left: auto;
+    list-style: none;
+  }
+  .nav-links a {
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: var(--slate);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .nav-links a:hover { background: var(--teal-light); color: var(--teal-dark); }
+
+  .cart-btn {
+    background: var(--teal);
+    color: white !important;
+    border-radius: 10px !important;
+    padding: 8px 18px !important;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .cart-btn:hover { background: var(--teal-dark) !important; color: white !important; }
+  .cart-count {
+    background: var(--accent);
+    color: white;
+    border-radius: 50%;
+    width: 20px; height: 20px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .hamburger { display: none; cursor: pointer; font-size: 1.5rem; color: var(--navy); margin-left: auto; }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, #0f172a 0%, #0d9488 60%, #0891b2 100%);
+    padding: 80px 20px 100px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(94,234,212,0.15) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    color: var(--teal-mid);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+    backdrop-filter: blur(8px);
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    font-weight: 900;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 18px;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero h1 span { color: var(--teal-mid); }
+  .hero p {
+    color: rgba(255,255,255,0.75);
+    font-size: 1.05rem;
+    max-width: 500px;
+    margin: 0 auto 36px;
+    line-height: 1.7;
+  }
+  .hero-btns {
+    display: flex;
+    gap: 14px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .btn-primary {
+    background: var(--teal-mid);
+    color: var(--navy);
+    font-weight: 700;
+    padding: 14px 30px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-primary:hover { background: white; transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255,255,255,0.4);
+    font-weight: 600;
+    padding: 14px 30px;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 8px;
+  }
+  .btn-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+  .hero-stats {
+    display: flex;
+    gap: 40px;
+    justify-content: center;
+    margin-top: 56px;
+    flex-wrap: wrap;
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--teal-mid);
+  }
+  .stat-label { color: rgba(255,255,255,0.6); font-size: 0.82rem; margin-top: 2px; }
+
+  /* ── RX BANNER ── */
+  .rx-banner {
+    background: #fef3c7;
+    border-top: 3px solid #f59e0b;
+    padding: 14px 20px;
+    text-align: center;
+  }
+  .rx-banner-inner {
+    max-width: 900px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .rx-icon { font-size: 1.3rem; }
+  .rx-text { font-size: 0.88rem; font-weight: 500; color: #92400e; line-height: 1.5; }
+  .rx-text strong { color: #78350f; }
+
+  /* ── SECTION ── */
+  section { padding: 60px 20px; }
+  .section-inner { max-width: 1200px; margin: auto; }
+  .section-header { margin-bottom: 36px; }
+  .section-header h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 6px;
+  }
+  .section-header p { color: var(--muted); font-size: 0.95rem; }
+
+  /* ── CATEGORIES ── */
+  .categories-bg { background: white; }
+  .cat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 14px;
+  }
+  .cat-card {
+    border: 2px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 14px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: var(--bg);
+  }
+  .cat-card:hover, .cat-card.active {
+    border-color: var(--teal);
+    background: var(--teal-light);
+    transform: translateY(-3px);
+  }
+  .cat-card.active .cat-name { color: var(--teal-dark); font-weight: 700; }
+  .cat-emoji { font-size: 2rem; margin-bottom: 10px; }
+  .cat-name { font-size: 0.82rem; font-weight: 600; color: var(--slate); line-height: 1.3; }
+
+  /* ── PRODUCTS ── */
+  .products-bg { background: var(--bg); }
+  .prod-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+  }
+  .prod-card {
+    background: white;
+    border-radius: var(--radius);
+    overflow: hidden;
+    box-shadow: var(--card-shadow);
+    border: 1px solid var(--border);
+    transition: all 0.25s;
+    display: flex;
+    flex-direction: column;
+  }
+  .prod-card:hover { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(13,148,136,0.15); }
+
+  .prod-img-wrap {
+    background: linear-gradient(135deg, #f0fdfa, #e0f2fe);
+    padding: 24px;
+    text-align: center;
+    position: relative;
+  }
+  .prod-img { font-size: 3.5rem; line-height: 1; }
+  .rx-badge {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: #ef4444;
+    color: white;
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 50px;
+    letter-spacing: 0.5px;
+  }
+  .in-stock-badge {
+    position: absolute;
+    top: 10px; left: 10px;
+    background: #10b981;
+    color: white;
+    font-size: 0.62rem;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 50px;
+  }
+  .prod-body { padding: 16px; flex: 1; display: flex; flex-direction: column; }
+  .prod-category { font-size: 0.72rem; color: var(--teal); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+  .prod-name { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 4px; line-height: 1.3; }
+  .prod-desc { font-size: 0.78rem; color: var(--muted); margin-bottom: 14px; line-height: 1.5; flex: 1; }
+  .prod-price { font-size: 1.3rem; font-weight: 800; color: var(--navy); margin-bottom: 14px; }
+  .prod-price span { font-size: 0.8rem; font-weight: 400; color: var(--muted); }
+
+  .prod-actions { display: flex; gap: 8px; }
+  .btn-cart {
+    flex: 1;
+    background: var(--teal-light);
+    color: var(--teal-dark);
+    border: none;
+    border-radius: 9px;
+    padding: 10px 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+  }
+  .btn-cart:hover { background: var(--teal); color: white; }
+  .btn-buy {
+    flex: 1;
+    background: var(--teal);
+    color: white;
+    border: none;
+    border-radius: 9px;
+    padding: 10px 8px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+    display: flex; align-items: center; justify-content: center; gap: 4px;
+  }
+  .btn-buy:hover { background: var(--teal-dark); transform: scale(1.03); }
+
+  /* ── CART TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: var(--navy);
+    color: white;
+    padding: 14px 24px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    z-index: 9999;
+    transition: transform 0.3s ease;
+    display: flex; align-items: center; gap: 8px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    white-space: nowrap;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── DELIVERY ── */
+  .delivery-bg { background: white; }
+  .delivery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+  }
+  .delivery-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    display: flex; align-items: flex-start; gap: 16px;
+    transition: all 0.2s;
+  }
+  .delivery-card:hover { border-color: var(--teal); background: var(--teal-light); }
+  .del-icon {
+    width: 50px; height: 50px;
+    background: var(--teal-light);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+  .del-title { font-weight: 700; font-size: 0.95rem; margin-bottom: 5px; color: var(--navy); }
+  .del-text { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── CONTACT ── */
+  .contact-bg { background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%); }
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: start;
+  }
+  .contact-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 12px;
+  }
+  .contact-info p { color: rgba(255,255,255,0.65); font-size: 0.95rem; margin-bottom: 32px; line-height: 1.7; }
+  .contact-items { display: flex; flex-direction: column; gap: 18px; }
+  .contact-item { display: flex; align-items: flex-start; gap: 14px; }
+  .c-icon {
+    width: 44px; height: 44px;
+    background: rgba(94,234,212,0.15);
+    border: 1px solid rgba(94,234,212,0.3);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+  .c-label { font-size: 0.75rem; color: var(--teal-mid); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 3px; }
+  .c-val { color: white; font-size: 0.92rem; font-weight: 500; }
+
+  .contact-form {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: var(--radius);
+    padding: 30px;
+    backdrop-filter: blur(10px);
+  }
+  .form-group { margin-bottom: 18px; }
+  .form-label { display: block; font-size: 0.82rem; font-weight: 600; color: rgba(255,255,255,0.7); margin-bottom: 7px; }
+  .form-input {
+    width: 100%;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px;
+    padding: 12px 16px;
+    color: white;
+    font-size: 0.9rem;
+    font-family: 'DM Sans', sans-serif;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-input::placeholder { color: rgba(255,255,255,0.3); }
+  .form-input:focus { border-color: var(--teal-mid); }
+  .form-textarea { min-height: 110px; resize: vertical; }
+  .form-submit {
+    width: 100%;
+    background: var(--teal-mid);
+    color: var(--navy);
+    border: none;
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 0.95rem;
+    font-weight: 700;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+  .form-submit:hover { background: white; transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 30px 20px;
+    text-align: center;
+  }
+  .footer-inner { max-width: 1200px; margin: auto; }
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    color: white;
+    margin-bottom: 8px;
+  }
+  .footer-logo span { color: var(--teal-mid); }
+  .footer-text { color: rgba(255,255,255,0.4); font-size: 0.82rem; }
+  .footer-links { display: flex; gap: 20px; justify-content: center; margin: 14px 0; flex-wrap: wrap; }
+  .footer-links a { color: rgba(255,255,255,0.5); font-size: 0.82rem; text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--teal-mid); }
+
+  /* ── HIDDEN ── */
+  .hidden { display: none !important; }
+
+  /* ── MODAL ── */
+  .modal-overlay {
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.6);
+    z-index: 1000;
+    display: flex; align-items: center; justify-content: center;
+    padding: 20px;
+    backdrop-filter: blur(4px);
+  }
+  .modal {
+    background: white;
+    border-radius: var(--radius);
+    padding: 32px;
+    max-width: 440px;
+    width: 100%;
+    position: relative;
+  }
+  .modal h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    color: var(--navy);
+    margin-bottom: 12px;
+  }
+  .modal p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px; }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    background: none; border: none;
+    font-size: 1.4rem; cursor: pointer; color: var(--muted);
+  }
+  .modal-actions { display: flex; gap: 10px; }
+  .modal-btn {
+    flex: 1; padding: 12px;
+    border-radius: 10px;
+    border: none; cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700; font-size: 0.9rem;
+    transition: all 0.2s;
+  }
+  .modal-btn-primary { background: var(--teal); color: white; }
+  .modal-btn-primary:hover { background: var(--teal-dark); }
+  .modal-btn-secondary { background: var(--bg); color: var(--navy); border: 1px solid var(--border); }
+  .modal-btn-secondary:hover { background: var(--border); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: block; }
+    .nav-links.open {
+      display: flex;
+      position: absolute;
+      top: 68px; left: 0; right: 0;
+      background: white;
+      flex-direction: column;
+      padding: 12px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+      gap: 4px;
+    }
+    .contact-grid { grid-template-columns: 1fr; gap: 30px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#home" class="logo">
+      <div class="logo-icon">💊</div>
+      <div class="logo-text">Medi<span>Care</span> Plus</div>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#products">Medicines</a></li>
+      <li><a href="#delivery">Delivery</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#" class="cart-btn" id="cartNavBtn">🛒 Cart <span class="cart-count" id="cartCount">0</span></a></li>
+    </ul>
+    <span class="hamburger" id="hamburger">☰</span>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" style="padding:0">
+  <div class="hero">
+    <div class="hero-badge">✅ Verified & Trusted Pharmacy</div>
+    <h1>Your Health,<br><span>Delivered to Your Door</span></h1>
+    <p>Order genuine medicines from the comfort of your home. Fast delivery, real pharmacists, trusted brands.</p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">🛍️ Shop Medicines</a>
+      <a href="#contact" class="btn-outline">📞 Talk to Pharmacist</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Medicines Available</div></div>
+      <div class="stat"><div class="stat-num">24hrs</div><div class="stat-label">Fast Delivery</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">Genuine Products</div></div>
+      <div class="stat"><div class="stat-num">10k+</div><div class="stat-label">Happy Customers</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- RX BANNER -->
+<div class="rx-banner">
+  <div class="rx-banner-inner">
+    <span class="rx-icon">⚠️</span>
+    <p class="rx-text"><strong>Prescription Required:</strong> Some medicines marked <strong style="color:#ef4444">Rx</strong> require a valid doctor's prescription. Please upload your prescription during checkout. Self-medication can be harmful — always consult a doctor.</p>
+  </div>
+</div>
+
+<!-- CATEGORIES -->
+<section class="categories-bg" id="categories">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Browse by Category</h2>
+      <p>Find the right medicine quickly — select a category below</p>
+    </div>
+    <div class="cat-grid">
+      <div class="cat-card active" data-cat="all" onclick="filterCat(this,'all')">
+        <div class="cat-emoji">💊</div>
+        <div class="cat-name">All Medicines</div>
+      </div>
+      <div class="cat-card" data-cat="fever" onclick="filterCat(this,'fever')">
+        <div class="cat-emoji">🌡️</div>
+        <div class="cat-name">Fever & Pain Relief</div>
+      </div>
+      <div class="cat-card" data-cat="cold" onclick="filterCat(this,'cold')">
+        <div class="cat-emoji">🤧</div>
+        <div class="cat-name">Cold & Cough</div>
+      </div>
+      <div class="cat-card" data-cat="antibiotics" onclick="filterCat(this,'antibiotics')">
+        <div class="cat-emoji">🦠</div>
+        <div class="cat-name">Antibiotics</div>
+      </div>
+      <div class="cat-card" data-cat="vitamins" onclick="filterCat(this,'vitamins')">
+        <div class="cat-emoji">🍊</div>
+        <div class="cat-name">Vitamins & Supplements</div>
+      </div>
+      <div class="cat-card" data-cat="diabetes" onclick="filterCat(this,'diabetes')">
+        <div class="cat-emoji">🩸</div>
+        <div class="cat-name">Diabetes Care</div>
+      </div>
+      <div class="cat-card" data-cat="bp" onclick="filterCat(this,'bp')">
+        <div class="cat-emoji">❤️</div>
+        <div class="cat-name">Blood Pressure</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products-bg" id="products">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2 id="prodHeading">All Medicines</h2>
+      <p>Genuine products from licensed pharmaceutical brands</p>
+    </div>
+    <div class="prod-grid" id="prodGrid"></div>
+  </div>
+</section>
+
+<!-- DELIVERY -->
+<section class="delivery-bg" id="delivery">
+  <div class="section-inner">
+    <div class="section-header">
+      <h2>Delivery Information</h2>
+      <p>We ensure your medicines reach you safely and on time</p>
+    </div>
+    <div class="delivery-grid">
+      <div class="delivery-card">
+        <div class="del-icon">🚚</div>
+        <div>
+          <div class="del-title">Express Delivery</div>
+          <div class="del-text">Get medicines delivered within 24 hours in your city. Same-day delivery available for orders before 2 PM.</div>
+        </div>
+      </div>
+      <div class="delivery-card">
+        <div class="del-icon">📦</div>
+        <div>
+          <div class="del-title">Safe Packaging</div>
+          <div class="del-text">All medicines are packed in tamper-proof, temperature-controlled packaging to maintain quality.</div>
+        </div>
+      </div>
+      <div class="delivery-card">
+        <div class="del-icon">🆓</div>
+        <div>
+          <div class="del-title">Free Delivery</div>
+          <div class="del-text">Free delivery on all orders above ₹499. Flat ₹40 delivery charge for orders below ₹499.</div>
+        </div>
+      </div>
+      <div class="delivery-card">
+        <div class="del-icon">🔄</div>
+        <div>
+          <div class="del-title">Easy Returns</div>
+          <div class="del-text">Return unopened medicines within 7 days of delivery. Full refund processed within 3–5 business days.</div>
+        </div>
+      </div>
+      <div class="delivery-card">
+        <div class="del-icon">📍</div>
+        <div>
+          <div class="del-title">Delivery Areas</div>
+          <div class="del-text">Currently delivering across Siliguri, Darjeeling, and North Bengal. Pan-India orders via courier.</div>
+        </div>
+      </div>
+      <div class="delivery-card">
+        <div class="del-icon">🕐</div>
+        <div>
+          <div class="del-title">Order Tracking</div>
+          <div class="del-text">Track your order in real-time via SMS updates. Our pharmacist team is available from 8 AM – 10 PM daily.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-bg" id="contact">
+  <div class="section-inner">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <h2>Get in Touch</h2>
+        <p>Have a prescription query or need help choosing a medicine? Our licensed pharmacists are ready to assist you.</p>
+        <div class="contact-items">
+          <div class="contact-item">
+            <div class="c-icon">📍</div>
+            <div>
+              <div class="c-label">Store Address</div>
+              <div class="c-val">123 Medical Square, Hill Cart Road,<br>Siliguri, West Bengal – 734001</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">📞</div>
+            <div>
+              <div class="c-label">Phone / WhatsApp</div>
+              <div class="c-val">+91 98765 43210</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">📧</div>
+            <div>
+              <div class="c-label">Email</div>
+              <div class="c-val">care@medicareplus.in</div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="c-icon">🕐</div>
+            <div>
+              <div class="c-label">Working Hours</div>
+              <div class="c-val">Mon – Sat: 8:00 AM – 10:00 PM<br>Sunday: 9:00 AM – 8:00 PM</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="contact-form">
+        <div class="form-group">
+          <label class="form-label">Your Name</label>
+          <input class="form-input" type="text" placeholder="Enter your full name">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone Number</label>
+          <input class="form-input" type="tel" placeholder="+91 XXXXX XXXXX">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email Address</label>
+          <input class="form-input" type="email" placeholder="you@email.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label">Message / Query</label>
+          <textarea class="form-input form-textarea" placeholder="Ask about a medicine, prescription, delivery, etc."></textarea>
+        </div>
+        <button class="form-submit" onclick="submitForm()">Send Message 💬</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Medi<span>Care</span> Plus</div>
+    <div class="footer-links">
+      <a href="#home">Home</a>
+      <a href="#products">Medicines</a>
+      <a href="#delivery">Delivery</a>
+      <a href="#contact">Contact</a>
+      <a href="#">Privacy Policy</a>
+      <a href="#">Terms of Use</a>
+    </div>
+    <div class="footer-text">© 2025 MediCare Plus. All Rights Reserved. | Licensed Pharmacy | Reg. No. WB-PHARMA-2019-04521<br>
+    <span style="color:rgba(255,255,255,0.25);font-size:0.75rem;margin-top:6px;display:block;">Disclaimer: This platform is for informational purposes. Always consult a licensed doctor before taking any medicine.</span>
+    </div>
+  </div>
+</footer>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✅ Added to cart!</div>
+
+<!-- BUY MODAL -->
+<div class="modal-overlay hidden" id="buyModal">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <h3 id="modalTitle">Order Medicine</h3>
+    <p id="modalDesc">You are about to place an order. Please enter your delivery details.</p>
+    <div class="form-group" style="margin-bottom:12px">
+      <label class="form-label" style="color:var(--slate)">Full Name</label>
+      <input class="form-input" type="text" placeholder="Your name" style="background:var(--bg);color:var(--navy);border:1px solid var(--border)">
+    </div>
+    <div class="form-group" style="margin-bottom:12px">
+      <label class="form-label" style="color:var(--slate)">Phone</label>
+      <input class="form-input" type="tel" placeholder="+91 XXXXX XXXXX" style="background:var(--bg);color:var(--navy);border:1px solid var(--border)">
+    </div>
+    <div class="form-group" style="margin-bottom:20px">
+      <label class="form-label" style="color:var(--slate)">Delivery Address</label>
+      <textarea class="form-input form-textarea" placeholder="Full address" style="background:var(--bg);color:var(--navy);border:1px solid var(--border);min-height:80px"></textarea>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-secondary" onclick="closeModal()">Cancel</button>
+      <button class="modal-btn modal-btn-primary" onclick="placeOrder()">Confirm Order 🛒</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const products = [
+  // FEVER & PAIN
+  { id:1, cat:'fever', name:'Paracetamol 500mg', desc:'Relieves fever, headache & mild to moderate pain.', price:18, emoji:'🌡️', rx:false },
+  { id:2, cat:'fever', name:'Ibuprofen 400mg', desc:'Anti-inflammatory for fever, pain & swelling relief.', price:35, emoji:'💊', rx:false },
+  { id:3, cat:'fever', name:'Combiflam Tablet', desc:'Combination for quick pain and fever relief.', price:42, emoji:'🔴', rx:false },
+  { id:4, cat:'fever', name:'Diclofenac Gel 30g', desc:'Topical gel for joint & muscle pain relief.', price:68, emoji:'🧴', rx:false },
+
+  // COLD & COUGH
+  { id:5, cat:'cold', name:'Allegra 120mg', desc:'Antihistamine for allergy & runny nose relief.', price:95, emoji:'🤧', rx:false },
+  { id:6, cat:'cold', name:'Benadryl Cough Syrup', desc:'Effective cough suppressant & expectorant.', price:89, emoji:'🫙', rx:false },
+  { id:7, cat:'cold', name:'Sinarest Tablet', desc:'Multi-symptom cold & sinus relief formula.', price:52, emoji:'😮‍💨', rx:false },
+  { id:8, cat:'cold', name:'Vicks VapoRub 25g', desc:'Soothes cough & nasal congestion overnight.', price:65, emoji:'💨', rx:false },
+
+  // ANTIBIOTICS
+  { id:9, cat:'antibiotics', name:'Amoxicillin 500mg', desc:'Broad-spectrum antibiotic for bacterial infections.', price:120, emoji:'💉', rx:true },
+  { id:10, cat:'antibiotics', name:'Azithromycin 500mg', desc:'Treats respiratory & skin bacterial infections.', price:145, emoji:'🧬', rx:true },
+  { id:11, cat:'antibiotics', name:'Ciprofloxacin 500mg', desc:'For urinary tract & other bacterial infections.', price:138, emoji:'🔬', rx:true },
+  { id:12, cat:'antibiotics', name:'Doxycycline 100mg', desc:'Antibiotic for Lyme disease, acne & infections.', price:99, emoji:'🦠', rx:true },
+
+  // VITAMINS
+  { id:13, cat:'vitamins', name:'Vitamin C 1000mg', desc:'Boosts immunity & antioxidant protection daily.', price:220, emoji:'🍊', rx:false },
+  { id:14, cat:'vitamins', name:'Vitamin D3 60K IU', desc:'Weekly dose for bone health & calcium absorption.', price:185, emoji:'☀️', rx:false },
+  { id:15, cat:'vitamins', name:'Omega-3 Fish Oil', desc:'Heart-friendly essential fatty acids supplement.', price:399, emoji:'🐟', rx:false },
+  { id:16, cat:'vitamins', name:'Multivitamin & Mineral', desc:'Complete daily nutrition support for adults.', price:350, emoji:'🌈', rx:false },
+
+  // DIABETES
+  { id:17, cat:'diabetes', name:'Metformin 500mg', desc:'Controls blood sugar in Type 2 diabetes patients.', price:28, emoji:'🩸', rx:true },
+  { id:18, cat:'diabetes', name:'Glimepiride 2mg', desc:'Stimulates insulin release to lower blood glucose.', price:55, emoji:'💉', rx:true },
+  { id:19, cat:'diabetes', name:'Glucometer Test Strips', desc:'Accurate blood sugar monitoring at home.', price:295, emoji:'📊', rx:false },
+  { id:20, cat:'diabetes', name:'Insulin Syringes (10pcs)', desc:'Disposable sterile insulin injection syringes.', price:65, emoji:'💊', rx:false },
+
+  // BLOOD PRESSURE
+  { id:21, cat:'bp', name:'Amlodipine 5mg', desc:'Calcium channel blocker for hypertension control.', price:48, emoji:'❤️', rx:true },
+  { id:22, cat:'bp', name:'Losartan 50mg', desc:'ARB medicine to lower high blood pressure safely.', price:72, emoji:'🫀', rx:true },
+  { id:23, cat:'bp', name:'Telmisartan 40mg', desc:'Controls blood pressure & protects kidneys.', price:86, emoji:'💓', rx:true },
+  { id:24, cat:'bp', name:'BP Monitor (Digital)', desc:'Accurate wrist-type digital blood pressure monitor.', price:899, emoji:'📟', rx:false },
+];
+
+let cartCount = 0;
+let currentFilter = 'all';
+
+function renderProducts(filter) {
+  const grid = document.getElementById('prodGrid');
+  const heading = document.getElementById('prodHeading');
+  const filtered = filter === 'all' ? products : products.filter(p => p.cat === filter);
+  const titles = {all:'All Medicines',fever:'Fever & Pain Relief',cold:'Cold & Cough',antibiotics:'Antibiotics',vitamins:'Vitamins & Supplements',diabetes:'Diabetes Care',bp:'Blood Pressure Medicines'};
+  heading.textContent = titles[filter] || 'All Medicines';
+  grid.innerHTML = filtered.map(p => `
+    <div class="prod-card">
+      <div class="prod-img-wrap">
+        <div class="prod-img">${p.emoji}</div>
+        ${p.rx ? '<span class="rx-badge">Rx Required</span>' : ''}
+        <span class="in-stock-badge">In Stock</span>
+      </div>
+      <div class="prod-body">
+        <div class="prod-category">${{fever:'Fever & Pain',cold:'Cold & Cough',antibiotics:'Antibiotics',vitamins:'Vitamins',diabetes:'Diabetes Care',bp:'Blood Pressure'}[p.cat]}</div>
+        <div class="prod-name">${p.name}</div>
+        <div class="prod-desc">${p.desc}</div>
+        <div class="prod-price">₹${p.price} <span>/ strip</span></div>
+        <div class="prod-actions">
+          <button class="btn-cart" onclick="addToCart('${p.name}', ${p.rx})">🛒 Add to Cart</button>
+          <button class="btn-buy" onclick="buyNow('${p.name}', ${p.price}, ${p.rx})">⚡ Buy Now</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCat(el, cat) {
+  document.querySelectorAll('.cat-card').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  currentFilter = cat;
+  renderProducts(cat);
+  document.getElementById('products').scrollIntoView({behavior:'smooth'});
+}
+
+function addToCart(name, rx) {
+  if(rx) {
+    showToast('⚠️ Upload prescription for ' + name.split(' ')[0]);
+  } else {
+    cartCount++;
+    document.getElementById('cartCount').textContent = cartCount;
+    showToast('✅ ' + name.split(' ')[0] + ' added to cart!');
+  }
+}
+
+function buyNow(name, price, rx) {
+  if(rx) {
+    document.getElementById('modalTitle').textContent = '⚠️ Prescription Required';
+    document.getElementById('modalDesc').innerHTML = `<strong>${name}</strong> requires a valid doctor's prescription. Please have it ready to upload during checkout.`;
+  } else {
+    document.getElementById('modalTitle').textContent = 'Order: ' + name;
+    document.getElementById('modalDesc').innerHTML = `You're ordering <strong>${name}</strong> for <strong>₹${price}</strong>. Fill in your delivery details below.`;
+  }
+  document.getElementById('buyModal').classList.remove('hidden');
+}
+
+function closeModal() {
+  document.getElementById('buyModal').classList.add('hidden');
+}
+
+function placeOrder() {
+  closeModal();
+  showToast('🎉 Order placed! We\'ll call you to confirm.');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+function submitForm() {
+  showToast('📩 Message sent! We\'ll get back to you soon.');
+}
+
+document.getElementById('hamburger').onclick = () => {
+  document.getElementById('navLinks').classList.toggle('open');
+};
+
+document.getElementById('cartNavBtn').onclick = (e) => {
+  e.preventDefault();
+  showToast(cartCount > 0 ? `🛒 You have ${cartCount} item(s) in cart.` : '🛒 Your cart is empty.');
+};
+
+document.getElementById('buyModal').onclick = (e) => {
+  if(e.target === e.currentTarget) closeModal();
+};
+
+renderProducts('all');
+</script>
+</body>
+</html>
